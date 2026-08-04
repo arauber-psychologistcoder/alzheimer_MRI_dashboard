@@ -2,7 +2,7 @@
 
 **Projeto Integrado — Especialização em Ciência de Dados (Unimontes)**
 Orientação: Profa. Dra. Luciana Balieiro Cosme
-Autoria: Ariane Rauber · Gerson Santos
+Autoria: Ariane Rauber 
 
 Dashboard interativo que explica as decisões de um modelo Random Forest treinado para
 distinguir, a partir de imagens de MRI, pacientes com algum grau de Alzheimer de
