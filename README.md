@@ -68,12 +68,12 @@ streamlit run app/app.py
 
 ## O que o dashboard mostra
 
-1. **📊 Panorama Geral** — contexto dos dados, distribuição de classes, descrição do
+1. ** Panorama Geral** — contexto dos dados, distribuição de classes, descrição do
    modelo final e suas métricas (AUC-ROC, Recall, F1, matriz de confusão).
-2. **🔎 Predição Individual + SHAP** — escolha (ou sorteie) um caso do conjunto de teste,
+2. **Predição Individual + SHAP** — escolha (ou sorteie) um caso do conjunto de teste,
    veja a imagem, a predição do modelo e o **waterfall SHAP local** explicando quais
    regiões da imagem pesaram na decisão para aquele caso específico.
-3. **🌐 Interpretabilidade Global** — ranking de features por importância SHAP média e um
+3. ** Interpretabilidade Global** — ranking de features por importância SHAP média e um
    **mapa de calor 4×4** mostrando quais regiões do cérebro mais influenciam as
    predições do modelo em geral.
 
