@@ -1,0 +1,23 @@
+# Dados e cache (não versionar - dataset é público, referenciar via kagglehub)
+fake_data/
+data/
+*.jpg
+*.jpeg
+*.png
+
+# Artefatos de modelo (grandes / gerados por train_model.py)
+models/*.joblib
+models/*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs / OS
+*.log
+.DS_Store
