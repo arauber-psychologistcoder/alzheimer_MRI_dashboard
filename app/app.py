@@ -25,7 +25,6 @@ MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 
 st.set_page_config(
     page_title="Alzheimer via MRI — Modelo Interpretável",
-    page_icon="🧠",
     layout="wide",
 )
 
@@ -77,7 +76,7 @@ ROI_STD_COLS = [c for c in FEATURES_FINAL if c.endswith("_std")]
 # Cabeçalho + Ato 1 (Problema) + Limitações (visíveis sem rolar)
 # ──────────────────────────────────────────────────────────────────────────
 
-st.title("🧠 Padrões de intensidade regional em MRI como preditores de Alzheimer")
+st.title("Padrões de intensidade regional em MRI como preditores de Alzheimer")
 st.caption("Classificação binária com Random Forest e explicabilidade via SHAP · Ariane Rauber & Gerson Santos")
 
 col_narr, col_warn = st.columns([1.3, 1])
@@ -93,18 +92,18 @@ with col_narr:
 
 with col_warn:
     st.warning(
-        "⚠️ **Limitação de dados:** o dataset não tem identificador de paciente. O agrupamento "
+        "**Limitação de dados:** o dataset não tem identificador de paciente. O agrupamento "
         "por imagem-fonte (pHash) usado no split é uma heurística, não uma garantia — pode haver "
         "vazamento residual entre treino e teste, o que tende a inflar as métricas abaixo."
     )
     st.warning(
-        "⚠️ **Nível da análise:** avaliação em nível de imagem (não de paciente). Trate o AUC-ROC "
+        "**Nível da análise:** avaliação em nível de imagem (não de paciente). Trate o AUC-ROC "
         "e o Recall como um teto otimista de desempenho, não como estimativa de generalização real."
     )
 
 st.divider()
 
-tab1, tab2, tab3 = st.tabs(["📊 Panorama Geral", "🔎 Predição Individual + SHAP", "🌐 Interpretabilidade Global"])
+tab1, tab2, tab3 = st.tabs(["Panorama Geral", "Predição Individual + SHAP", "Interpretabilidade Global"])
 
 # ──────────────────────────────────────────────────────────────────────────
 # TAB 1 — Panorama Geral (Ato 2: Dados · Ato 3: Modelo)
@@ -168,7 +167,7 @@ with tab2:
     if len(df_filtrado) == 0:
         st.info(f"Nenhum caso do tipo '{tipo_filtro}' no conjunto de teste.")
     else:
-        if colf2.button("🎲 Sortear caso"):
+        if colf2.button("Sortear caso"):
             st.session_state["idx_caso"] = df_filtrado.sample(1).index[0]
         if "idx_caso" not in st.session_state or st.session_state["idx_caso"] not in df_filtrado.index:
             st.session_state["idx_caso"] = df_filtrado.index[0]
@@ -193,8 +192,8 @@ with tab2:
             st.metric("Predição", "Demented" if row["pred"] == 1 else "NonDemented")
             st.metric("Probabilidade (Demented)", f"{row['proba_demented']:.1%}")
             st.metric("Rótulo real", "Demented" if row["label"] == 1 else "NonDemented")
-            cor = {"Acerto": "🟢", "Falso Negativo": "🔴", "Falso Positivo": "🟠"}[row["tipo_erro"]]
-            st.markdown(f"{cor} **{row['tipo_erro']}**")
+            cor = {"Acerto": "green", "Falso Negativo": "red", "Falso Positivo": "orange"}[row["tipo_erro"]]
+            st.markdown(f":{cor}[**{row['tipo_erro']}**]")
 
         with col_shap:
             explicacao = explainer(df_test.loc[[idx_caso], FEATURES_FINAL])
@@ -252,7 +251,7 @@ with tab3:
         plt.close(fig_grid)
 
     st.divider()
-    with st.expander("📋 Limitações do estudo (revisão completa)"):
+    with st.expander("Limitações do estudo (revisão completa)"):
         st.warning(
             "**Vazamento residual.** O agrupamento por imagem-fonte via pHash é uma aproximação "
             "heurística — imagens com augmentation mais agressiva podem não ter sido corretamente "
