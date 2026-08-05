@@ -104,3 +104,14 @@ da versão do dataset baixada e de não-determinismos de I/O; a semente do model
 - Parte dos falsos positivos observados no M3 apresentava artefatos visuais do processo
   de *augmentation* (tonalidade fora do padrão cinza de MRI), e não necessariamente
   falha real de discriminação do modelo.
+
+## Uso de Inteligência Artificial
+
+Ferramentas de IA generativa foram usadas como apoio em duas frentes deste projeto:
+
+- **Documentação e comentários no código:** o texto deste README e as docstrings/comentários
+  dos módulos em `src/` e `scripts/` foram redigidos com apoio de IA generativa, revisados e
+  ajustados manualmente antes da publicação.
+- **Criação do dashboard (Streamlit):** a estruturação e a implementação inicial de
+  `app/app.py` (páginas, layout, integração com SHAP) contaram com apoio de IA generativa,
+  revisadas e testadas manualmente (inclusive em navegador) antes da publicação.
